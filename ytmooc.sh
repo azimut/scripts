@@ -62,5 +62,8 @@ echo -n "${URL}" >url
 if [[ ${URL} == *playlist* ]]; then
     yt-dlp --skip-download --write-thumbnail --playlist-items 0 -o "cover.%(ext)s" "${URL}"
 fi
+if [[ ${URL} == *bandcamp* ]]; then
+    yt-dlp --skip-download --write-thumbnail --playlist-items 1 -o "cover.%(ext)s" "${URL}"
+fi
 
 yt-dlp "${OPTS[@]}" --continue "${URL}"
