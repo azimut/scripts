@@ -58,4 +58,9 @@ shift $((OPTIND - 1)) # allow positional arguments
 set -x
 URL="${1}"
 echo -n "${URL}" >url
+
+if [[ ${URL} == *playlist* ]]; then
+    yt-dlp --skip-download --write-thumbnail --playlist-items 0 -o "cover.%(ext)s" "${URL}"
+fi
+
 yt-dlp "${OPTS[@]}" --continue "${URL}"
