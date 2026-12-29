@@ -20,7 +20,7 @@ export -f getmetadata
     exit 0
 }
 
-find . -regextype egrep -iregex '.*(mp4|webm|mkv)' -print0 |
+find . -regextype egrep -iregex '.*(mp4|webm|mkv|wmv)' -print0 |
     sort -zn |
     xargs -I{} -n1 -0 -P2 -r \
         bash -c 'getmetadata "{}"'
