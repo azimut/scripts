@@ -10,10 +10,11 @@ while true; do
                 <(sed -n '/^description = "/s/description = "\(.*\)/\1/p;
                           /^description[ ]*=[ ]*\[\[[[:alpha:]]/s/description = \[\[\(.*\)/\1/p;
                           /^description[ ]*=[ ]*\[\[$/{z;n;p}' \
-                      /usr/share/nmap/scripts/*) |
-            column -t -l 2                       |
-            fzf --tiebreak=begin --print-query   |
-            cut -f1 -d ' '
+                          /usr/share/nmap/scripts/* |
+                      awk '{ print toupper(substr($0,1,1)) substr($0,2) }') |
+            column --table --table-columns-limit 2     |
+            fzf --print-query  |
+            awk '{ if (NF>1 && match($2,"^[A-Z]")) { print $1 } else { print }  }'
         )
     )
     nsescript="default"
@@ -26,7 +27,9 @@ while true; do
                *)  nsescript="${filters[1]}" ;;
            esac
            ;;
+        *) nsescript="${filters[@]}";;
     esac
     "${NMAP}" --script-help="${nsescript}" 2>/dev/null |
-        sed $'1d; /^http/n; /^[a-z]/s/.*/\e[1m\e[7m&\e[0m/' | less
+        sed $'1d; /^http/n; /^[a-z]/s/.*/\e[1m\e[7m&\e[0m/' |
+        less
 done
