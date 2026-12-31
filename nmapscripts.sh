@@ -29,7 +29,14 @@ while true; do
            ;;
         *) nsescript="${filters[@]}";;
     esac
-    "${NMAP}" --script-help="${nsescript}" 2>/dev/null |
-        sed $'1d; /^https:/n; /^[a-z]/s/.*/\e[1m\e[7m&\e[0m/' |
-        less
+    nsefile="/usr/share/nmap/scripts/${nsescript}.nse"
+    if [[ -f ${nsefile} ]]; then
+        bat --pager=builtin --style=-header-filename \
+            <("${NMAP}" --script-help="${nsescript}") \
+            "${nsefile}"
+    else
+        "${NMAP}" --script-help="${nsescript}" 2>/dev/null |
+            sed $'1d; /^https:/n; /^[a-z]/s/.*/\e[1m\e[7m&\e[0m/' |
+            bat --pager=builtin --style=-header-filename
+    fi
 done
