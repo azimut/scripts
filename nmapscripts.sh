@@ -27,5 +27,6 @@ while true; do
            esac
            ;;
     esac
-    "${NMAP}" --script-help="${nsescript}" 2>/dev/null | tail -n+2 | less
+    "${NMAP}" --script-help="${nsescript}" 2>/dev/null |
+        sed $'1d; /^http/n; /^[a-z]/s/.*/\e[1m\e[7m&\e[0m/' | less
 done
