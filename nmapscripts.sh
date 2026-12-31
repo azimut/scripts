@@ -16,7 +16,8 @@ while true; do
                           /usr/share/nmap/scripts/* |
                       capitalize) |
             column --table --table-columns-limit 2     |
-            fzf --tiebreak=begin --print-query --history=$HOME/.cache/nmapscripts.history.log |
+            fzf --bind=ctrl-n:down-match,ctrl-p:up-match,alt-n:next-history,alt-p:prev-history \
+                --tiebreak=begin --print-query --history=$HOME/.cache/nmapscripts.history.log |
             awk '{ if (NF>1 && match($2,"^[A-Z]")) { print $1 } else { print }  }'
         )
     )
@@ -34,7 +35,7 @@ while true; do
     esac
     nsefile="/usr/share/nmap/scripts/${nsescript}.nse"
     if [[ -f ${nsefile} ]]; then
-        bat --pager=builtin --style=-header-filename \
+        bat --style=-header-filename --theme 'Catppuccin Frappe' \
             <("${NMAP}" --script-help="${nsescript}" | highlight ) \
             "${nsefile}"
     else
