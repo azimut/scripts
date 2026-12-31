@@ -30,6 +30,6 @@ while true; do
         *) nsescript="${filters[@]}";;
     esac
     "${NMAP}" --script-help="${nsescript}" 2>/dev/null |
-        sed $'1d; /^http/n; /^[a-z]/s/.*/\e[1m\e[7m&\e[0m/' |
+        sed $'1d; /^https:/n; /^[a-z]/s/.*/\e[1m\e[7m&\e[0m/' |
         less
 done
