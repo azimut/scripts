@@ -3,6 +3,9 @@ set -eu
 
 NMAP="${NMAP:-/usr/bin/nmap}"
 
+highlight() { sed $'1d; /^https:/n; /^[a-z]/s/.*/\e[1m\e[7m&\e[0m/'; }
+capitalize() { awk '{ print toupper(substr($0,1,1)) substr($0,2) }'; }
+
 while true; do
     filters=(
         $(paste <(ls -1 --color=none /usr/share/nmap/scripts/*.nse |
@@ -11,9 +14,9 @@ while true; do
                           /^description[ ]*=[ ]*\[\[[[:alpha:]]/s/description = \[\[\(.*\)/\1/p;
                           /^description[ ]*=[ ]*\[\[$/{z;n;p}' \
                           /usr/share/nmap/scripts/* |
-                      awk '{ print toupper(substr($0,1,1)) substr($0,2) }') |
+                      capitalize) |
             column --table --table-columns-limit 2     |
-            fzf --print-query  |
+            fzf --tiebreak=begin --print-query  |
             awk '{ if (NF>1 && match($2,"^[A-Z]")) { print $1 } else { print }  }'
         )
     )
@@ -32,11 +35,11 @@ while true; do
     nsefile="/usr/share/nmap/scripts/${nsescript}.nse"
     if [[ -f ${nsefile} ]]; then
         bat --pager=builtin --style=-header-filename \
-            <("${NMAP}" --script-help="${nsescript}") \
+            <("${NMAP}" --script-help="${nsescript}" | highlight ) \
             "${nsefile}"
     else
-        "${NMAP}" --script-help="${nsescript}" 2>/dev/null |
-            sed $'1d; /^https:/n; /^[a-z]/s/.*/\e[1m\e[7m&\e[0m/' |
-            bat --pager=builtin --style=-header-filename
+        "${NMAP}" --script-help="${nsescript}" |
+            highlight |
+            less
     fi
 done
