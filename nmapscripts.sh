@@ -35,14 +35,9 @@ while true; do
     esac
     nsefile="/usr/share/nmap/scripts/${nsescript}.nse"
     if [[ -f ${nsefile} ]]; then
-        nsehelp="$(${NMAP} --script-help=${nsescript} | sed 1,3d)"
-        bat --file-name="${nsescript}" --file-name "${nsefile}" --theme 'Catppuccin Frappe' \
-            <(echo "${nsehelp}") \
-            "${nsefile}"
+        bat --theme 'Catppuccin Frappe' "${nsefile}"
     else
         "${NMAP}" --script-help="${nsescript}" |
-            sed 1d |
-            highlight |
-            less
+            sed 1d | highlight | less
     fi
 done
