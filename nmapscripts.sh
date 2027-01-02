@@ -16,7 +16,7 @@ while true; do
                           /usr/share/nmap/scripts/* |
                       capitalize) |
             column --table --table-columns-limit 2     |
-            fzf --bind=ctrl-n:down-match,ctrl-p:up-match,alt-n:next-history,alt-p:prev-history \
+            fzf --bind=ctrl-n:down-match,ctrl-p:up-match,alt-n:next-history,alt-p:prev-history,alt-v:half-page-up,ctrl-v:half-page-down \
                 --tiebreak=begin --print-query --history=$HOME/.cache/nmapscripts.history.log |
             awk '{ if (NF>1 && match($2,"^[A-Z]")) { print $1 } else { print }  }'
         )
