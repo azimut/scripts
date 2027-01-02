@@ -3,7 +3,7 @@ set -eu
 
 NMAP="${NMAP:-/usr/bin/nmap}"
 
-highlight() { sed $'1d; /^https:/n; /^[a-z]/s/.*/\e[1m\e[7m&\e[0m/'; }
+highlight() { sed $'/^https:/n; /^[a-z]/s/.*/\e[1m\e[7m&\e[0m/'; }
 capitalize() { awk '{ print toupper(substr($0,1,1)) substr($0,2) }'; }
 
 while true; do
@@ -35,11 +35,13 @@ while true; do
     esac
     nsefile="/usr/share/nmap/scripts/${nsescript}.nse"
     if [[ -f ${nsefile} ]]; then
-        bat --style=-header-filename --theme 'Catppuccin Frappe' \
-            <("${NMAP}" --script-help="${nsescript}" | highlight ) \
+        nsehelp="$(${NMAP} --script-help=${nsescript} | sed 1,3d)"
+        bat --pager=builtin --file-name="${nsescript}" --file-name "${nsefile}" --theme 'Catppuccin Frappe' \
+            <(echo "${nsehelp}") \
             "${nsefile}"
     else
         "${NMAP}" --script-help="${nsescript}" |
+            sed 1d |
             highlight |
             less
     fi
