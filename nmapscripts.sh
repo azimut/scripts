@@ -36,7 +36,7 @@ while true; do
     nsefile="/usr/share/nmap/scripts/${nsescript}.nse"
     if [[ -f ${nsefile} ]]; then
         nsehelp="$(${NMAP} --script-help=${nsescript} | sed 1,3d)"
-        bat --pager=builtin --file-name="${nsescript}" --file-name "${nsefile}" --theme 'Catppuccin Frappe' \
+        bat --file-name="${nsescript}" --file-name "${nsefile}" --theme 'Catppuccin Frappe' \
             <(echo "${nsehelp}") \
             "${nsefile}"
     else
